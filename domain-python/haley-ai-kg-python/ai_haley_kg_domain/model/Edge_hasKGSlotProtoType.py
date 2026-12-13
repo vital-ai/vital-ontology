@@ -15,6 +15,12 @@ from ai_haley_kg_domain.model.Edge_hasKGEdge import Edge_hasKGEdge
 
 class Edge_hasKGSlotProtoType(Edge_hasKGEdge):
     _allowed_properties = [
+        {'uri': 'http://vital.ai/ontology/haley-ai-kg#hasKGAllowedEntityTypes', 'prop_class': URIProperty}, 
+        {'uri': 'http://vital.ai/ontology/haley-ai-kg#hasKGAllowedValueTaxonomy', 'prop_class': URIProperty}, 
+        {'uri': 'http://vital.ai/ontology/haley-ai-kg#hasKGAllowedValues', 'prop_class': StringProperty}, 
+        {'uri': 'http://vital.ai/ontology/haley-ai-kg#hasKGMaxCardinality', 'prop_class': IntegerProperty}, 
+        {'uri': 'http://vital.ai/ontology/haley-ai-kg#hasKGMinCardinality', 'prop_class': IntegerProperty}, 
+        {'uri': 'http://vital.ai/ontology/haley-ai-kg#hasKGParticipationType', 'prop_class': URIProperty}, 
         {'uri': 'http://vital.ai/ontology/haley-ai-kg#hasKGSlotRoleSequence', 'prop_class': IntegerProperty}, 
         {'uri': 'http://vital.ai/ontology/haley-ai-kg#hasKGSlotRoleType', 'prop_class': URIProperty}, 
         {'uri': 'http://vital.ai/ontology/haley-ai-kg#hasKGSlotTypeExternIdentifier', 'prop_class': StringProperty}, 

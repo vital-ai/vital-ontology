@@ -16,6 +16,8 @@ from ai_haley_kg_domain.model.Edge_hasKGEdge import Edge_hasKGEdge
 class Edge_hasKGFrameProtoType(Edge_hasKGEdge):
     _allowed_properties = [
         {'uri': 'http://vital.ai/ontology/haley-ai-kg#hasKGEntityTypeExternIdentifier', 'prop_class': StringProperty}, 
+        {'uri': 'http://vital.ai/ontology/haley-ai-kg#hasKGMaxCardinality', 'prop_class': IntegerProperty}, 
+        {'uri': 'http://vital.ai/ontology/haley-ai-kg#hasKGMinCardinality', 'prop_class': IntegerProperty}, 
     ]
 
     @classmethod

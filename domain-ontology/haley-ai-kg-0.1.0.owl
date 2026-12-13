@@ -295,6 +295,34 @@
     
 
 
+    <!-- http://vital.ai/ontology/haley-ai-kg#hasKGAllowedEntityTypes -->
+
+    <owl:ObjectProperty rdf:about="http://vital.ai/ontology/haley-ai-kg#hasKGAllowedEntityTypes">
+        <rdfs:comment>Entity types an entity-valued slot of this prototype may reference. Absent = any.</rdfs:comment>
+        <rdfs:domain rdf:resource="http://vital.ai/ontology/haley-ai-kg#Edge_hasKGSlotProtoType"/>
+        <rdfs:range rdf:resource="http://vital.ai/ontology/haley-ai-kg#KGEntityType"/>
+        <vital-core:hasMultipleValues rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</vital-core:hasMultipleValues>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://vital.ai/ontology/haley-ai-kg#hasKGAllowedValueTaxonomy -->
+
+    <owl:ObjectProperty rdf:about="http://vital.ai/ontology/haley-ai-kg#hasKGAllowedValueTaxonomy">
+        <rdfs:comment>Taxonomy or category type whose members are the allowed values of a taxonomy slot of this prototype.</rdfs:comment>
+        <rdfs:domain rdf:resource="http://vital.ai/ontology/haley-ai-kg#Edge_hasKGSlotProtoType"/>
+        <rdfs:range>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://vital.ai/ontology/haley-ai-kg#KGCategoryType"/>
+                    <rdf:Description rdf:about="http://vital.ai/ontology/haley-ai-question#HaleyTaxonomy"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:range>
+    </owl:ObjectProperty>
+    
+
+
     <!-- http://vital.ai/ontology/haley-ai-kg#hasKGAnnotationType -->
 
     <owl:ObjectProperty rdf:about="http://vital.ai/ontology/haley-ai-kg#hasKGAnnotationType">
@@ -921,7 +949,14 @@
     <!-- http://vital.ai/ontology/haley-ai-kg#hasKGParticipationType -->
 
     <owl:ObjectProperty rdf:about="http://vital.ai/ontology/haley-ai-kg#hasKGParticipationType">
-        <rdfs:domain rdf:resource="http://vital.ai/ontology/haley-ai-kg#KGSlot"/>
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://vital.ai/ontology/haley-ai-kg#Edge_hasKGSlotProtoType"/>
+                    <rdf:Description rdf:about="http://vital.ai/ontology/haley-ai-kg#KGSlot"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
         <rdfs:range rdf:resource="http://vital.ai/ontology/haley-ai-kg#KGParticipationType"/>
     </owl:ObjectProperty>
     
@@ -2445,6 +2480,17 @@
     
 
 
+    <!-- http://vital.ai/ontology/haley-ai-kg#hasKGAllowedValues -->
+
+    <owl:DatatypeProperty rdf:about="http://vital.ai/ontology/haley-ai-kg#hasKGAllowedValues">
+        <rdfs:comment>Allowed values of a choice slot of this prototype. Absent = any.</rdfs:comment>
+        <rdfs:domain rdf:resource="http://vital.ai/ontology/haley-ai-kg#Edge_hasKGSlotProtoType"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <vital-core:hasMultipleValues rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</vital-core:hasMultipleValues>
+    </owl:DatatypeProperty>
+    
+
+
     <!-- http://vital.ai/ontology/haley-ai-kg#hasKGChatInteractionCompleteText -->
 
     <owl:DatatypeProperty rdf:about="http://vital.ai/ontology/haley-ai-kg#hasKGChatInteractionCompleteText">
@@ -3018,6 +3064,23 @@
     
 
 
+    <!-- http://vital.ai/ontology/haley-ai-kg#hasKGMaxCardinality -->
+
+    <owl:DatatypeProperty rdf:about="http://vital.ai/ontology/haley-ai-kg#hasKGMaxCardinality">
+        <rdfs:comment>Maximum number of frames (entity prototype edge) or slots (frame prototype edge) of this type per instance. Absent = unbounded. SHACL sh:maxCount.</rdfs:comment>
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://vital.ai/ontology/haley-ai-kg#Edge_hasKGFrameProtoType"/>
+                    <rdf:Description rdf:about="http://vital.ai/ontology/haley-ai-kg#Edge_hasKGSlotProtoType"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#int"/>
+    </owl:DatatypeProperty>
+    
+
+
     <!-- http://vital.ai/ontology/haley-ai-kg#hasKGMediaDuration -->
 
     <owl:DatatypeProperty rdf:about="http://vital.ai/ontology/haley-ai-kg#hasKGMediaDuration">
@@ -3040,6 +3103,23 @@
     <owl:DatatypeProperty rdf:about="http://vital.ai/ontology/haley-ai-kg#hasKGMediaEncoding">
         <rdfs:domain rdf:resource="http://vital.ai/ontology/haley-ai-kg#KGMedia"/>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://vital.ai/ontology/haley-ai-kg#hasKGMinCardinality -->
+
+    <owl:DatatypeProperty rdf:about="http://vital.ai/ontology/haley-ai-kg#hasKGMinCardinality">
+        <rdfs:comment>Minimum number of frames (entity prototype edge) or slots (frame prototype edge) of this type per instance. Absent = 0; 1 or more = required. SHACL sh:minCount.</rdfs:comment>
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://vital.ai/ontology/haley-ai-kg#Edge_hasKGFrameProtoType"/>
+                    <rdf:Description rdf:about="http://vital.ai/ontology/haley-ai-kg#Edge_hasKGSlotProtoType"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#int"/>
     </owl:DatatypeProperty>
     
 

@@ -15,14 +15,19 @@ from ai_haley_kg_domain.model.KGNode import KGNode
 
 class KGDocument(KGNode):
     _allowed_properties = [
+        {'uri': 'http://vital.ai/ontology/haley-ai-kg#hasCommitHash', 'prop_class': StringProperty}, 
         {'uri': 'http://vital.ai/ontology/haley-ai-kg#hasKGContentType', 'prop_class': StringProperty}, 
         {'uri': 'http://vital.ai/ontology/haley-ai-kg#hasKGDocumentContent', 'prop_class': StringProperty}, 
         {'uri': 'http://vital.ai/ontology/haley-ai-kg#hasKGDocumentDescription', 'prop_class': StringProperty}, 
         {'uri': 'http://vital.ai/ontology/haley-ai-kg#hasKGDocumentEndTokenIndex', 'prop_class': IntegerProperty}, 
         {'uri': 'http://vital.ai/ontology/haley-ai-kg#hasKGDocumentExtractedContent', 'prop_class': StringProperty}, 
+        {'uri': 'http://vital.ai/ontology/haley-ai-kg#hasKGDocumentFileName', 'prop_class': StringProperty}, 
+        {'uri': 'http://vital.ai/ontology/haley-ai-kg#hasKGDocumentFilePath', 'prop_class': StringProperty}, 
+        {'uri': 'http://vital.ai/ontology/haley-ai-kg#hasKGDocumentFilePaths', 'prop_class': StringProperty}, 
         {'uri': 'http://vital.ai/ontology/haley-ai-kg#hasKGDocumentHTMLContent', 'prop_class': StringProperty}, 
         {'uri': 'http://vital.ai/ontology/haley-ai-kg#hasKGDocumentHeadline', 'prop_class': StringProperty}, 
         {'uri': 'http://vital.ai/ontology/haley-ai-kg#hasKGDocumentPublicationDateTime', 'prop_class': DateTimeProperty}, 
+        {'uri': 'http://vital.ai/ontology/haley-ai-kg#hasKGDocumentRepositoryURI', 'prop_class': URIProperty}, 
         {'uri': 'http://vital.ai/ontology/haley-ai-kg#hasKGDocumentRetrievalDateTime', 'prop_class': DateTimeProperty}, 
         {'uri': 'http://vital.ai/ontology/haley-ai-kg#hasKGDocumentSegmentIndex', 'prop_class': IntegerProperty}, 
         {'uri': 'http://vital.ai/ontology/haley-ai-kg#hasKGDocumentSegmentMethodURI', 'prop_class': URIProperty}, 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vital-ai-haley-kg"
-version = "0.1.26"
+version = "0.1.27"
 description = "VitalSigns haley kg domain"
 readme = "README.md"
 license = {text = "Apache License 2.0"}
